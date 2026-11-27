@@ -19,6 +19,14 @@ test_that("metre-to-cm conversion has no floating-point error", {
   expect_identical(sort(unique(floor(len))), c(29, 57, 58, 113, 114))
 })
 
+test_that("mm-to-cm conversion divides by 10", {
+  dt <- sim_lw(rep(c(0.29, 0.57, 1.13), 4))
+  dt$length <- dt$length * 1000 # metres to millimetres
+  r <- suppressWarnings(plot_lw(dt, length.unit = "mm", weight.unit = "kg",
+                                correct.units = TRUE, verbose = FALSE))
+  expect_equal(sort(unique(point_data(r)$length)), c(29, 57, 113))
+})
+
 test_that("outlier.sd flags only strongly deviating records", {
   dt <- sim_lw(seq(0.2, 1.2, length.out = 200))
   r0 <- suppressWarnings(plot_lw(dt, length.unit = "m", weight.unit = "kg",

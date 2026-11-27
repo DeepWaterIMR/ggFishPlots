@@ -1,3 +1,7 @@
+# ggFishPlots 0.4.14
+
+* `plot_lw()`: with `correct.units = TRUE` and `length.unit = "mm"`, lengths were divided by 100 instead of 10, so the estimated `a` was wrong for millimetre data. Added a test.
+
 # ggFishPlots 0.4.13
 
 * Tests for `plot_lw()`: metre-to-cm conversion and `outlier.sd`.

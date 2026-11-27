@@ -142,7 +142,7 @@ plot_lw <- function(
       if (verbose) {
         message("length unit converted from mm to cm")
       }
-      dt$length <- dt$length / 100
+      dt$length <- dt$length / 10
       length.unit <- "cm"
     }
     if (length.unit == "m") {
